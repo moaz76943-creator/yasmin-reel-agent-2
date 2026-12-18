@@ -1,0 +1,9 @@
+# Core (free / open source only). System also needs: ffmpeg, Noto fonts.
+playwright>=1.40
+Pillow>=10.0
+# Optional, install only when enabling that feature:
+# aiogram>=3.0        # Telegram review bot (MIT)
+# fonttools           # QA tofu coverage (MIT)
+# whisperx            # word alignment (BSD-2-Clause; model licenses separate)
+# Dev:
+# pytest>=8.0

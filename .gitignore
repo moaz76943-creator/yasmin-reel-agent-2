@@ -1,6 +1,8 @@
 .env
 .env.*
 !.env.example
+secrets/
+output/
 *.pem
 *.key
 *.p12
@@ -19,3 +21,11 @@ build/
 tmp/
 temp/
 .DS_Store
+*.mp4
+*.wav
+*.mp3
+*.onnx
+*.gguf
+*.safetensors
+models/
+.pytest_cache/
