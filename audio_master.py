@@ -6,6 +6,7 @@ owner decision; this module adds none.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -60,11 +61,15 @@ def concat_segments(segments: list[str | Path], dst: str | Path,
     """Concatenate narration segments with clean silence gaps (no music/SFX)."""
     if not segments:
         raise ValueError("no segments to concat")
+    if not math.isfinite(gap_seconds) or gap_seconds < 0:
+        raise ValueError("gap_seconds must be finite and nonnegative")
+    gap_samples = round(48000 * gap_seconds)
     inputs: list[str] = []
     filters: list[str] = []
     for i, seg in enumerate(segments):
         inputs += ["-i", str(seg)]
-        filters.append(f"[{i}:a]aresample=48000[a{i}]")
+        pad = f",apad=pad_len={gap_samples}" if gap_samples and i+1 < len(segments) else ""
+        filters.append(f"[{i}:a]aresample=48000,asetpts=PTS-STARTPTS{pad}[a{i}]")
     labels = "".join(f"[a{i}]" for i in range(len(segments)))
     filters.append(f"{labels}concat=n={len(segments)}:v=0:a=1[out]")
     _run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filters),

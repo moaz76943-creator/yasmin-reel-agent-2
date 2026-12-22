@@ -10,6 +10,7 @@ exact remedy instead of silently degrading quality.
 """
 from __future__ import annotations
 
+import math
 import subprocess
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def render_video(pack: dict, out_mp4: str | Path, duration: float = 10.0,
             page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
             page.set_content(html_doc)
             page.evaluate('document.fonts.ready')
-            frames = int(duration * FPS)
+            frames = math.ceil(duration * FPS)
             for frame in range(frames):
                 page.evaluate(f"window.__setTime({frame / FPS:.3f})")
                 shot = page.screenshot(type="png")
