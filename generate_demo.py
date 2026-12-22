@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from audio_master import silent_track
+from audio_master import silent_track, probe_duration
 from render import render_html
 from render.engine import RenderBlocked, render_video as render_playwright
 from render.pillow_fallback import contact_sheet, render_video as render_pillow
@@ -22,7 +22,7 @@ from validators import validate_pack
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = ["ar_de_quiz.json", "hi_en_quiz.json", "id_ja_quiz.json"]
-DURATION = 9.0
+DURATION = 10.0
 
 
 def generate(pack_path: Path, out_dir: Path) -> dict:
@@ -37,15 +37,17 @@ def generate(pack_path: Path, out_dir: Path) -> dict:
     except VoiceBlocked as exc:
         voice_note = str(exc)
         silent_track(DURATION, wav)
+    duration = max(DURATION, probe_duration(wav))
     mp4 = out_dir / f"{stem}.mp4"
     engine = "playwright-chromium"
     try:
-        render_playwright(pack, mp4, duration=DURATION, audio_wav=wav)
+        render_playwright(pack, mp4, duration=duration, audio_wav=wav)
     except RenderBlocked as exc:
         engine = f"pillow-fallback (experimental; chromium blocked: {exc})"
-        render_pillow(pack, mp4, duration=DURATION, audio_wav=wav)
+        render_pillow(pack, mp4, duration=duration, audio_wav=wav)
     sheet = contact_sheet(mp4, out_dir / f"{stem}-contact.png")
-    qa = run_qa(mp4, pack, html_doc=render_html(pack), voice_approved=voice_approved)
+    qa = run_qa(mp4, pack, html_doc=render_html(pack), voice_approved=voice_approved,
+                experimental_render=engine != "playwright-chromium")
     report = {"pack": stem, "pair": f"{pack['source_lang']}->{pack['target_lang']}",
               "engine": engine, "voice_approved": voice_approved,
               "voice_note": voice_note, "mp4": str(mp4), "contact_sheet": sheet,

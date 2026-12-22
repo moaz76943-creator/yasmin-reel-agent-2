@@ -11,6 +11,7 @@ critique — this gate is necessary, not sufficient.
 from __future__ import annotations
 
 import json
+from fractions import Fraction
 import subprocess
 import sys
 from pathlib import Path
@@ -105,7 +106,7 @@ def playwright_layout_check(html_doc: str) -> list[str]:
 
 
 def run_qa(mp4: str | Path, pack: dict, html_doc: str | None = None,
-           voice_approved: bool = False) -> dict:
+           voice_approved: bool = False, *, experimental_render: bool = False) -> dict:
     checks: dict[str, dict] = {}
 
     def record(name: str, ok: bool, detail: str):
@@ -134,7 +135,19 @@ def run_qa(mp4: str | Path, pack: dict, html_doc: str | None = None,
     audio = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
     record("dimensions", (video.get("width"), video.get("height")) == (1080, 1920),
            f"{video.get('width')}x{video.get('height')}")
-    record("audio_present", audio is not None, "aac track" if audio else "no audio stream")
+    try:
+        fps = Fraction(video.get("avg_frame_rate", "0"))
+    except (ValueError, ZeroDivisionError, TypeError):
+        fps = 0
+    try:
+        duration = float(video.get("duration", 0))
+    except (ValueError, TypeError):
+        duration = 0
+    record("fps_30", fps == 30, str(fps))
+    record("minimum_10s", 10 <= duration < float("inf"), str(duration))
+    record("production_renderer", not experimental_render, "experimental" if experimental_render else "standard")
+    record("audio_present", audio is not None, "audio track" if audio else "no audio stream")
+    record("audio_aac", (audio or {}).get("codec_name") == "aac", (audio or {}).get("codec_name", "missing"))
     lum, dark_frac = frame_luminance(mp4)
     record("light_theme", lum >= MIN_LUMINANCE and dark_frac <= DARK_PIXEL_FRACTION_MAX,
            f"mean luminance {lum:.3f}, dark fraction {dark_frac:.4f}")

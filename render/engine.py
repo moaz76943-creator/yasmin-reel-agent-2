@@ -22,7 +22,7 @@ class RenderBlocked(RuntimeError):
     pass
 
 
-def render_video(pack: dict, out_mp4: str | Path, duration: float = 9.0,
+def render_video(pack: dict, out_mp4: str | Path, duration: float = 10.0,
                  audio_wav: str | Path | None = None) -> str:
     try:
         from playwright.sync_api import sync_playwright
@@ -33,7 +33,7 @@ def render_video(pack: dict, out_mp4: str | Path, duration: float = 9.0,
            "-s", f"{WIDTH}x{HEIGHT}", "-r", str(FPS), "-i", "-"]
     if audio_wav:
         cmd += ["-i", str(audio_wav), "-map", "0:v", "-map", "1:a",
-                "-c:a", "aac", "-b:a", "160k", "-shortest"]
+                "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-shortest"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS), str(out_mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
