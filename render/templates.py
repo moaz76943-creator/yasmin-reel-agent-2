@@ -49,13 +49,39 @@ body{width:1080px;height:1920px;overflow:hidden;
  font-size:46px;font-weight:700;color:#14532d}
 .brand{position:absolute;top:110px;left:0;right:0;text-align:center;
  font-size:52px;font-weight:800;color:#14532d;letter-spacing:2px}
-.reveal{opacity:0;transition:opacity .45s ease,transform .45s ease;transform:translateY(26px)}
-.reveal.on{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(26px)}
+.stage.multiple{gap:28px}
+.multiple .glass{padding:30px 44px}
+.multiple .target{font-size:76px;margin-top:20px!important}
+.multiple .translation{font-size:56px;margin-top:18px!important}
+.multiple .badge{font-size:34px;padding:8px 26px}
+.glass{overflow-wrap:anywhere}
+.glass.active{border-color:#34B88A}
+.glass .progress{height:8px;border-radius:4px;background:#34B88A;
+ margin:22px auto 0;transform-origin:left}
+[dir=rtl] .progress{transform-origin:right}
+[dir=ltr] .progress{transform-origin:left}
 """
 
 _JS = """
 window.__setTime=function(t){document.querySelectorAll('[data-at]').forEach(function(el){
- el.classList.toggle('on',t>=parseFloat(el.dataset.at));});
+ var u=Math.min(1,Math.max(0,(t-Number(el.dataset.at))/.45));
+ var ease=u*u*(3-2*u);
+ el.style.opacity=String(ease);
+ el.style.transform='translateY('+(26*(1-ease))+'px)';
+ });
+ var cards=document.querySelectorAll('.glass .translation');
+ cards.forEach(function(el,i){
+  var start=i ? Number(cards[i-1].dataset.at) : 0;
+  var end=Number(el.dataset.at);
+  var progress=Math.max(0,Math.min(1,(t-start)/(end-start)));
+  var card=el.closest('.glass');
+  card.classList.toggle('active',t>=start && t<end+.45);
+  card.querySelector('.progress').style.transform='scaleX('+progress+')';
+ });
+ document.querySelectorAll('.orb').forEach(function(el,i){
+  el.style.transform='translate('+(65*Math.sin(t*.8+i*3))+'px,'+(54*Math.cos(t*.65+i*3))+'px)';
+ });
  var bar=document.querySelector('.ring .bar');var count=document.querySelector('.count');
  if(bar){var p=Math.min(Math.max((t-1)/3,0),1);var c=2*Math.PI*120;
  bar.style.strokeDasharray=c;bar.style.strokeDashoffset=c*(1-p);}
@@ -85,7 +111,7 @@ body{{font-family:'{tgt['noto_family']}','{src['noto_family']}','Noto Sans',sans
 </style>{gsap}</head>
 <body><div class="orb a"></div><div class="orb b"></div>
 <div class="brand">Deep Focus</div>
-<div class="stage">{body}</div>
+<div class="stage{' multiple' if body.count('class="glass"') > 1 else ''}">{body}</div>
 <div class="cta reveal" data-at="999">{html.escape(CTA_TEXT)}</div>
 <script>{_JS}</script></body></html>"""
 
@@ -96,7 +122,7 @@ def _card(item: dict, pack: dict, reveal_at: float = 4.2) -> str:
 <div class="badge">{html.escape(item['level'])} · {html.escape(item['register'])}</div>
 <div class="target" style="margin-top:44px">{html.escape(item['text'])}</div>
 <div class="translation reveal" data-at="{reveal_at}" dir="{src['direction']}"
- style="margin-top:40px">{html.escape(item['translation'])}</div></div>"""
+ style="margin-top:40px">{html.escape(item['translation'])}</div><div class="progress" aria-hidden="true"></div></div>"""
 
 
 def template_quiz(pack: dict) -> str:

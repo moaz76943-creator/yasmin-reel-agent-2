@@ -47,7 +47,7 @@ def render_video(pack: dict, out_mp4: str | Path, duration: float = 10.0,
                 ) from exc
             page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
             page.set_content(html_doc)
-            page.wait_for_timeout(350)  # font load settle
+            page.evaluate('document.fonts.ready')
             frames = int(duration * FPS)
             for frame in range(frames):
                 page.evaluate(f"window.__setTime({frame / FPS:.3f})")
