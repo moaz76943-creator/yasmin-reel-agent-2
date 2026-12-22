@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-WIDTH, HEIGHT, FPS = 1080, 1920, 24
+WIDTH, HEIGHT, FPS = 1080, 1920, 30
 ACCENT = (52, 184, 138)
 INK = (20, 52, 42)
 FONT_DIRS = [Path("/usr/share/fonts/truetype/noto")]
@@ -110,7 +110,7 @@ def _frame(pack: dict, t: float, duration: float, meta: dict) -> Image.Image:
     return img
 
 
-def render_video(pack: dict, out_mp4: str | Path, duration: float = 9.0,
+def render_video(pack: dict, out_mp4: str | Path, duration: float = 10.0,
                  audio_wav: str | Path | None = None) -> str:
     import json
 
@@ -122,7 +122,7 @@ def render_video(pack: dict, out_mp4: str | Path, duration: float = 9.0,
            "-s", f"{WIDTH}x{HEIGHT}", "-r", str(FPS), "-i", "-"]
     if audio_wav:
         cmd += ["-i", str(audio_wav), "-map", "0:v", "-map", "1:a",
-                "-c:a", "aac", "-b:a", "160k", "-shortest"]
+                "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-shortest"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS), str(out_mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
