@@ -21,12 +21,15 @@ class Reveal(unittest.TestCase):
         const window={}, bar={style:{}};
         const card={classList:{toggle(){}},querySelector(){return bar}};
         const el={style:{},dataset:{at:'4.2'},closest(){return card}};
-        const document={querySelector(){return null},querySelectorAll(s){
+        const count={},ring={style:{}};
+        const document={querySelector(s){return s==='.count'? count:ring},querySelectorAll(s){
           return ['[data-at]', '.glass .translation'].includes(s)?[el]:[];
         }};
         """ + _JS + """
         for(const t of [0,4.2,4.425,5,4.425,2.1]){
           window.__setTime(t);
+          if(t===4.2 && (count.textContent!=='✓' || ring.style.strokeDashoffset!==0)) throw Error('reveal');
+          if(t===2.1 && count.textContent!=='3') throw Error('countdown');
           console.log(el.style.opacity,bar.style.transform);
         }
         """

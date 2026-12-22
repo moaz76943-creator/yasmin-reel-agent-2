@@ -83,9 +83,10 @@ window.__setTime=function(t){document.querySelectorAll('[data-at]').forEach(func
   el.style.transform='translate('+(65*Math.sin(t*.8+i*3))+'px,'+(54*Math.cos(t*.65+i*3))+'px)';
  });
  var bar=document.querySelector('.ring .bar');var count=document.querySelector('.count');
- if(bar){var p=Math.min(Math.max((t-1)/3,0),1);var c=2*Math.PI*120;
+ var remaining=cards.length ? Number(cards[0].dataset.at)-t : 0;
+ if(bar){var p=Math.min(Math.max(1-remaining/3,0),1);var c=2*Math.PI*120;
  bar.style.strokeDasharray=c;bar.style.strokeDashoffset=c*(1-p);}
- if(count){count.textContent=String(Math.max(0,3-Math.floor(Math.max(t-1,0))));}
+ if(count){count.textContent=remaining>0 ? String(Math.min(3,Math.ceil(remaining))) : '✓';}
  document.querySelectorAll('.wave i').forEach(function(el,i){
   el.style.height=(40+110*Math.abs(Math.sin(t*2.4+i*.7)))+'px';});};
 """

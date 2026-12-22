@@ -12,10 +12,12 @@ class VirtualTime(unittest.TestCase):
             self.skipTest("Playwright unavailable")
         pack = json.loads((Path(__file__).parents[1] / 'examples/ar_de_quiz.json').read_text())
         with sync_playwright() as pw:
-            chrome = pw.chromium.executable_path
-            if not Path(chrome).exists():
-                self.skipTest("Chromium unavailable")
-            browser = pw.chromium.launch(executable_path=chrome)
+            try:
+                browser = pw.chromium.launch()
+            except Exception as error:
+                if "Executable doesn't exist" in str(error):
+                    self.skipTest("Chromium unavailable")
+                raise
             page = browser.new_page(viewport={'width':1080, 'height':1920})
             for template in TEMPLATES:
                 with self.subTest(template=template):
