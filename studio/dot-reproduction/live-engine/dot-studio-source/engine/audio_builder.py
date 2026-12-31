@@ -62,13 +62,23 @@ def recover_loudness(out,work):
         measured['pre_correction_lufs']=initial['lufs']
         return measured
     return initial
+def validate_physical_cue(c):
+    # Physical environmental recordings (fans, fluids, machinery) are not impacts.
+    # Require provenance for the additional class; never accept music or generic ambience.
+    if c.get('license') not in ['CC0','CC0-1.0'] or not c.get('physical_event'):
+        raise ValueError('Foley rights or physical motivation missing')
+    if c.get('type') == 'physical_impact':
+        return
+    if c.get('type') == 'physical_ambience' and c.get('no_music') is True and c.get('creator') and str(c.get('source','')).startswith('https://') and re.fullmatch(r'[0-9a-f]{64}', str(c.get('source_sha256',''))):
+        return
+    raise ValueError('Foley must be a documented nonmusical physical recording')
 def build(voice,cues,out,work):
     work=Path(work);work.mkdir(parents=True,exist_ok=True);out=Path(out);started=time.perf_counter()
     cleaned=work/'speech-trim.wav';cuts=trim(voice,cleaned);d=duration(cleaned)
     if not cues:raise ValueError('real, physically motivated Foley required')
     ins=['-i',cleaned];fx=[];labels=[]
     for i,c in enumerate(cues,1):
-        if c.get('license') not in ['CC0','CC0-1.0'] or c.get('type')!='physical_impact' or not c.get('physical_event'):raise ValueError('Foley rights or physical motivation missing')
+        validate_physical_cue(c)
         p=repo_file(c['path'])
         if sha(p)!=c.get('sha256'):raise ValueError('Foley SHA mismatch')
         a=float(c['at_s']);gain=float(c.get('gain_db',-23))

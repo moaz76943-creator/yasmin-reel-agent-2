@@ -1,0 +1,19 @@
+{
+  "fixture": "DOT-053",
+  "fixture_zip_sha256": "b3104ae073dc20d39495e4462569e8bc63c3d7b1da33567e3ed012af22134a61",
+  "html_sha256": "a41cdff66f76059e0e44e9ebe11d6cea68b9a18248eadb3e5692eb8e586a6e37",
+  "probe_sha256": "0a1499f060ca8fac6dea50c5449cb0c4d25e22894c7956bf201d5dcb4ab3e7f6",
+  "expected_dot_probe_sha256": "0a1499f060ca8fac6dea50c5449cb0c4d25e22894c7956bf201d5dcb4ab3e7f6",
+  "native_frames": 60,
+  "fps": 30,
+  "workers": 1,
+  "elapsed_s": 33.463,
+  "engine_commit": "c9174a1e153182abb0fcd9c072288361c3cf92ff",
+  "runtime_script_sha256": "487ac5aa25b773e5426a8fa1307876c8949b30de8afd09b0ead807909b2abf8c",
+  "givemotion_cli_sha256": "35e915543059ed2238635a537d30ce3e93f57142ee01adf0dd6ae629bd94b957",
+  "node": "v24.24.0",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "result": "MATCHED_EXACT_REFERENCE",
+  "publish": false,
+  "scope": "first 60 silent frames only; not a complete approved or published reel"
+}

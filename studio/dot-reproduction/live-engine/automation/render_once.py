@@ -23,7 +23,15 @@ def verify_cached(receipt,output,f):
     r=read(receipt)
     return r.get("pass") is True and r.get("input")==f and r.get("output_sha256")==sha(output)
 
-def run(root,html,assets,job,frames,stage,creative_reviewed):
+def check_frame_contract(frames,stage,reference_only=False):
+    if type(frames) is not int or frames<1:
+        raise ValueError("invalid frame count")
+    if stage=="full" and not reference_only and not 750<=frames<=1200:
+        raise ValueError("production full render must be 750–1200 frames (25–40s); reject before spending render time")
+
+def run(root,html,assets,job,frames,stage,creative_reviewed,workers=2,reference_only=False):
+    check_frame_contract(frames,stage,reference_only)
+    if workers not in (1,2):raise ValueError("renderer worker count must be 1 or 2")
     root=root.resolve();html=html.resolve();assets=assets.resolve();job=job.resolve()
     if not html.is_relative_to(root) or not assets.is_relative_to(root):raise ValueError("source outside studio")
     f=fingerprint(root,html,assets,frames);job.mkdir(parents=True,exist_ok=True)
@@ -42,7 +50,7 @@ def run(root,html,assets,job,frames,stage,creative_reviewed):
         partial=job/f"{stage}.partial.mp4"
         # No arbitrary shell, only fixed renderer arguments. No publishing.
         cmd=[str(runtime),"node",str(cli),"render",str(html),"-o",str(partial),"--fps","30",
-             "--scale","0.5" if stage=="preview" else "1","--quality","high","--workers","2",
+             "--scale","0.5" if stage=="preview" else "1","--quality","high","--workers",str(workers),
              "--capture","beginframe","--muted","--no-cache"]
         start=time.monotonic()
         with (job/f"{stage}.log").open("wb") as log:
@@ -55,11 +63,12 @@ def run(root,html,assets,job,frames,stage,creative_reviewed):
         strict=strict_motion(read(report));atomic(job/f"{stage}.strict-motion.json",strict)
         if not strict["pass"]:raise ValueError("strict motion QA failed: "+", ".join(strict["errors"]))
         partial.replace(out)
-        result={"pass":True,"stage":stage,"input":f,"output_sha256":sha(out),"seconds":round(time.monotonic()-start,3),
+        result={"pass":True,"stage":stage,"input":f,"output_sha256":sha(out),"seconds":round(time.monotonic()-start,3),"workers":workers,
                 "scope":"mechanical render; no publishing or creative approval"}
         atomic(rec,result);return {"state":"RENDERED","rendered":1,**result}
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("studio","html","assets","job"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--frames",type=int,required=True);p.add_argument("--stage",choices=["preview","full"],required=True);p.add_argument("--creative-reviewed",action="store_true")
-    a=p.parse_args();print(json.dumps(run(a.studio,a.html,a.assets,a.job,a.frames,a.stage,a.creative_reviewed)))
+    p.add_argument("--frames",type=int,required=True);p.add_argument("--stage",choices=["preview","full"],required=True);p.add_argument("--creative-reviewed",action="store_true");p.add_argument("--workers",type=int,choices=[1,2],default=2)
+    p.add_argument("--reference-only",action="store_true",help="Short lab/reference render; not a production review or publication candidate")
+    a=p.parse_args();print(json.dumps(run(a.studio,a.html,a.assets,a.job,a.frames,a.stage,a.creative_reviewed,a.workers,a.reference_only)))

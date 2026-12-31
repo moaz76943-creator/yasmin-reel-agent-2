@@ -1,0 +1,166 @@
+{
+  "dot-studio-source/engine/audio_builder.py": {
+    "sha256": "0977ad8e540c4206fd0fe25ba4d1ae5d72b5f0ec584af3bc6fd81216a0d72cc6",
+    "bytes": 6287
+  },
+  "dot-studio-source/engine/kokoro_native.py": {
+    "sha256": "ac11af922e17160e173a7a888efde22810670a5b60b5a22a5a450dbb8b78105a",
+    "bytes": 2339
+  },
+  "dot-studio-source/engine/caption_ass.py": {
+    "sha256": "69a87a6e7af1f4285604cda7b8f5a3f9bfa719fbd4b923b08c99a8c6acca21d2",
+    "bytes": 7547
+  },
+  "dot-studio-source/engine/review_export.py": {
+    "sha256": "2aa3595299451c2bc2519fa10c8b8ffb1f713797e28e90e6c5ffadc24b322a22",
+    "bytes": 6378
+  },
+  "dot-studio-source/engine/realign.py": {
+    "sha256": "dde879e27ad6e67e8861c15533700f53f2c93d41af44d1d5a548d58eb643454b",
+    "bytes": 1919
+  },
+  "dot-studio-source/engine/mobile_review.py": {
+    "sha256": "40978a86bd0e58dbf9d752eef454486cd1b3cf6b9a52bcaf83c6b3ab6f046318",
+    "bytes": 3725
+  },
+  "dot-studio-source/engine/spoken_tokens.py": {
+    "sha256": "00eedf155fdc96d1a9eebe860be567a044f87c5317294388f4e90a1e2b3b4b99",
+    "bytes": 904
+  },
+  "dot-studio-source/engine/mux_clock.py": {
+    "sha256": "9c05f1d871d7ef55f5e9acd5c28aaf673b20eb02448ac3ec2afff36a36ee15e2",
+    "bytes": 2072
+  },
+  "dot-studio-source/engine/stage_recipe.py": {
+    "sha256": "003c4df8b0ca66d7315b3daff433120ba3cf973253462398be0e7a76b5d00e23",
+    "bytes": 2698
+  },
+  "dot-studio-source/qa/review_asr.py": {
+    "sha256": "b18a033507aa8c04095554ca082b9c8e7774abed784f92ce4ce5e1e70e3f8f07",
+    "bytes": 4724
+  },
+  "dot-studio-source/qa/preview_gate.py": {
+    "sha256": "bddf902190e15ea991c93162770708513cfbcd1022f817f75f82ab1c644634a6",
+    "bytes": 3977
+  },
+  "dot-studio-source/qa/motion_guard.py": {
+    "sha256": "0cfb6601600d48935a588b99e7568a03d0ba18a1390bab3adbdd95009828ae26",
+    "bytes": 3418
+  },
+  "dot-studio-source/qa/ssim_guard.py": {
+    "sha256": "20107ea57d606011d1c571317131062771180c8ce5f19c8895a1773e1ac8dc1b",
+    "bytes": 1475
+  },
+  "dot-studio-source/qa/scene_pulse.py": {
+    "sha256": "657df7b1c734e109299d5c94dfe9b49f4368c5321da15f048ae9d3cae558e17b",
+    "bytes": 3174
+  },
+  "dot-studio-source/qa/blank_frame_guard.py": {
+    "sha256": "246dec34201cb93c933a5b212388738e7cadfcb0e482a65de8d24c3d84630f04",
+    "bytes": 1310
+  },
+  "dot-studio-source/qa/shared_decode.py": {
+    "sha256": "45ba401848b952dd0186f1912d4923f9d70e595a4226816b752edd4c2658accd",
+    "bytes": 2216
+  },
+  "dot-studio-source/qa/caption_pixel_audit.py": {
+    "sha256": "bc09fd9c65c6324cf2da46523918f603c95c617b4a3db8c12934644c78ad77b4",
+    "bytes": 2705
+  },
+  "dot-studio-source/qa/audio_aac_preflight.py": {
+    "sha256": "a9cf12df3105a244fe586d61f447e98e8a3fac6936001ee75e10505c2bd023ee",
+    "bytes": 2023
+  },
+  "dot-studio-source/qa/planned_overlay_visibility.py": {
+    "sha256": "09089faa7d7dcf5b241063b1b7a5e14ba47e82b48d1ddebb3bd0c84e912ca8fa",
+    "bytes": 2402
+  },
+  "dot-studio-source/qa/narration_pace_gate.py": {
+    "sha256": "9fd4e0d3100f196a7ca4eccf4967c058cfafe999926348b1702e0ca5abdfd41a",
+    "bytes": 1651
+  },
+  "dot-studio-source/qa/planned_visual_reuse.py": {
+    "sha256": "6da45150dd845f9d1d8ed2b22e7ee1b5bc06d657b349aafece20f61ffdf658b6",
+    "bytes": 1923
+  },
+  "dot-studio-source/qa/overlay_literal_gate.py": {
+    "sha256": "9cef73b178a5887a6752f6482d11500508bd2c7eecd35672618b9643f75bab58",
+    "bytes": 1148
+  },
+  "dot-studio-source/qa/render_capacity_gate.py": {
+    "sha256": "0a197b7d8f26fb20d7043499422819c0f11022897815a29ec4573a67331586ec",
+    "bytes": 1029
+  },
+  "dot-studio-source/qa/repeated_composition_advisory.py": {
+    "sha256": "8ab9eb91d6cefa07cc3241d881a8368d15f1b02be44e704cdefe6e75367fd5f7",
+    "bytes": 2660
+  },
+  "dot-studio-source/docs/AAC_AND_OVERLAY_PREFLIGHT.md": {
+    "sha256": "b98840489fb79e34660a021764f401bfb3d5a16307421c335d8d281fdc15fe67",
+    "bytes": 3934
+  },
+  "dot-studio-source/tests/test_narration_pace_gate.py": {
+    "sha256": "8e27e24b96cad953deace2cdbc595c4f2d471062d4fec3cfcb4bdae0de2433c3",
+    "bytes": 342
+  },
+  "dot-studio-source/tests/test_planned_visual_reuse.py": {
+    "sha256": "cd9727f27b55da8ebb0eb5124164dde9e1566395701ac0ca011318375ca040db",
+    "bytes": 811
+  },
+  "dot-studio-source/tests/test_overlay_literal_gate.py": {
+    "sha256": "10a27ade7414421f9b3b90caca059541834e5edc5c38d7be7695e08d5abfefb4",
+    "bytes": 300
+  },
+  "automation/render_once.py": {
+    "sha256": "5c1ddd73da33132e4413a8f9ea027eaed6e50848aa0e58137570a8309a1bfcaa",
+    "bytes": 5143
+  },
+  "automation/reel_cycle.py": {
+    "sha256": "8cfbad5fe315c8214542d6a3badee4d3ea03fdfa8887f02e4ac6a04cda4af417",
+    "bytes": 8987
+  },
+  "automation/strict_motion_gate.py": {
+    "sha256": "c210fc1ff5ad1ad08792250dffd2c1919c97e2539505e563383b3378dd7894d9",
+    "bytes": 1480
+  },
+  "automation/verify_preflight_receipt.py": {
+    "sha256": "7de466aee43e64ed9bf07dfe3b10b5688efc9a95abf36d11f3e9b560f78f4107",
+    "bytes": 1677
+  },
+  "automation/test_render_once.py": {
+    "sha256": "55fbe59d5263f6159e1d45cbc239492a9610e5b1cdf9b521a3864d8dac4ff27c",
+    "bytes": 1668
+  },
+  "automation/test_verify_preflight_receipt.py": {
+    "sha256": "349c7c813548ea658c4e8de5b42d73fdc63eaa0716021f7e5c5b3a842fbb2b9c",
+    "bytes": 885
+  },
+  "automation/test_strict_motion_gate.py": {
+    "sha256": "b1d24efa12b87cab00ec2fb209b019fb9eacf23a17ca47f996350f2aa5a49adf",
+    "bytes": 911
+  },
+  "automation/test_reel_cycle.py": {
+    "sha256": "d1e96a4609ef7ccb11a2da1d317523c4f1f9eb583e7ea14c0fc4f3db01764876",
+    "bytes": 4192
+  },
+  "skills/dot-photo-led-production/SKILL.md": {
+    "sha256": "cfdadffa2b357a68e80fb688108cc24e558124098c5b0153e562c36d7a90ad95",
+    "bytes": 1861
+  },
+  "skills/dot-photo-led-production/references/RUNBOOK_AR.md": {
+    "sha256": "7d6420e801bb5fe8edfd0fe6d9dbbc2815fbc29365e360ff3a1762ebb2c12c05",
+    "bytes": 15922
+  },
+  "skills/dot-photo-led-production/scripts/fixture_probe.py": {
+    "sha256": "a85e8727587fbfc6e9a4e6493b3026d9f14dab18494f91a8fe559ce489ed429f",
+    "bytes": 4678
+  },
+  "skills/dot-photo-led-production/references/dot-reference-053.json": {
+    "sha256": "616764f1550078baba3a17dee2a6efd608b53b430f53069a0b75073900737670",
+    "bytes": 975
+  },
+  "skills/dot-photo-led-production/references/dot-reference-054.json": {
+    "sha256": "ec7a3ce54c730cdc71f1e09b26d1617c8233e35d3e1961cfc4fc09ab23e74a67",
+    "bytes": 974
+  }
+}

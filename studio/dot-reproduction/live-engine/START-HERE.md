@@ -1,3 +1,7 @@
+## تحديث 22:35 — طريقة Dot الفعلية والمراجع الجديدة
+
+**قبل تشغيل موضوع جديد:** اقرأ [المهارة الإنتاجية](skills/dot-photo-led-production/SKILL.md) و[طريقة العمل الدقيقة](skills/dot-photo-led-production/references/RUNBOOK_AR.md)، واختبر [fixture_probe.py](skills/dot-photo-led-production/scripts/fixture_probe.py) على مرجعي 053 و054 من المستودع الخاص. لا تستخدم محرك main القديم ولا تغيّر المرجع المقفل. [ملف المصادقة على الإصدار](CURRENT-PRODUCTION-FILES.json). [المراجع الخاصة المعتمدة](https://github.com/moaz76943-creator/approved-reels-archive/tree/b333f5bdd36f2ef646288d5dae8d4dd92b19ddea/dot-reproduction-fixtures/2026-12-31). لا نشر مرجعي.
+
 # ابدأ هنا: محرك Dot التنفيذي (مستودع ريلز فقط)
 هذه نسخة **مفكوكة** من محرك واستوديو Dot، لا تحتاج إعادة كتابة المحرك ولا فك ZIP. 
 - `dot-muse-repro-starter/`: مرجع قابل للتشغيل يتضمن المصدر المقفل، أدوات الرندر الفعلية، قوالب 033/034، أصول وصوت وكابشن وإيصالات.
