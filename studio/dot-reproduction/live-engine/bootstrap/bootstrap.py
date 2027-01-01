@@ -46,7 +46,7 @@ def download(root:Path,row:dict):
         if temp and temp.exists():temp.unlink()
 def unpack_llama(root:Path,lock:dict,install:bool):
     target=safe(root,lock["runtime_executable"]["path"])
-    if target.is_file() and sha(target)==lock["runtime_executable"]["sha256"]:return "VERIFIED_EXISTING"
+    if target.is_file() and os.access(target,os.X_OK) and sha(target)==lock["runtime_executable"]["sha256"]:return "VERIFIED_EXISTING"
     if target.exists():raise ValueError("existing llama executable changed")
     if not install:return "MISSING"
     archive=safe(root,"kokoro-native-lab/llama-cpu.tar.gz")
@@ -126,7 +126,9 @@ def main():
     except (OSError,ValueError,tarfile.TarError) as e:exe="BLOCKED: "+type(e).__name__
     if a.install_deps:
         dest=root/"deps";dest.mkdir(exist_ok=True)
-        subprocess.run([sys.executable,"-m","pip","--isolated","install","--no-input","--disable-pip-version-check","--only-binary=:all:","--index-url","https://pypi.org/simple","--target",str(dest),"-r",str(HERE/"requirements-core.txt")],check=True)
+        # pip unpacks wheels outside --target. Keep temporary data on the cache volume.
+        tmp=safe(root,"tmp");tmp.mkdir(exist_ok=True,mode=0o700)
+        subprocess.run([sys.executable,"-m","pip","--isolated","install","--no-input","--disable-pip-version-check","--only-binary=:all:","--index-url","https://pypi.org/simple","--target",str(dest),"-r",str(HERE/"requirements-core.txt")],check=True,env={**os.environ,"TMPDIR":str(tmp)})
     pkgs=packages(root)
     browser=browser_receipt(a.chromium_executable,lk)
     actual={"node":command_version(["node","-v"]),"ffmpeg":command_version(["ffmpeg","-version"]),"python":platform.python_version()}

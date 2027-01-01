@@ -8,3 +8,4 @@ tokenizers==0.23.3
 huggingface_hub==2.9.0
 PyYAML==6.0.5
 soundfile==0.14.0
+onnxruntime==1.32.0

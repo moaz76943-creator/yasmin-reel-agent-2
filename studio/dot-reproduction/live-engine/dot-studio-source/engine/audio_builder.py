@@ -33,7 +33,7 @@ def trim(p,out):
     graph+=';' + ''.join(f'[s{i}]' for i in range(len(points)))+f'concat=n={len(points)}:v=0:a=1[m]'
     run(['-y','-i',p,'-filter_complex',graph,'-map','[m]','-ar','48000','-ac','1','-c:a','pcm_s16le',out]);return cuts
 def normalise(p,out):
-    filt='loudnorm=I=-14:TP=-1:LRA=7'
+    filt='loudnorm=I=-14:TP=-1.6:LRA=7'
     s=run(['-i',p,'-af',filt+':print_format=json','-f','null','-'])
     m=re.findall(r'\{[^{}]*"input_i"[^{}]*\}',s,re.S)
     if not m:raise ValueError('loudnorm first-pass JSON absent')
@@ -45,13 +45,13 @@ def check(p):
     s=run(['-i',p,'-af','ebur128=peak=true','-f','null','-'])
     vs=re.findall(r'I:\s*(-?[\d.]+) LUFS',s);ps=re.findall(r'Peak:\s*(-?[\d.]+) dBFS',s)
     if not vs or not ps:raise ValueError('loudness unmeasured')
-    gaps=silences(p);i=float(vs[-1]);peak=float(ps[-1]);return {'lufs':i,'true_peak_dbtp':peak,'silences_over_045s':gaps,'pass':-14.5<=i<=-13.5 and peak<=-1 and not gaps}
+    gaps=silences(p);i=float(vs[-1]);peak=float(ps[-1]);return {'lufs':i,'true_peak_dbtp':peak,'silences_over_045s':gaps,'pass':-14.5<=i<=-13.5 and peak<=-1.5 and not gaps}
 def recover_loudness(out,work):
     # AAC peak headroom and measured residual correction. Never turn a failed
     # level into a reported pass without measuring the corrected waveform.
     initial=check(out)
     delta=round(-14-initial['lufs'],1)
-    if initial['pass'] or abs(delta)<=.5 or initial['true_peak_dbtp']+delta>-1.3:
+    if initial['pass'] or abs(delta)<=.5 or initial['true_peak_dbtp']+delta>-1.5:
         return initial
     corrected=Path(work)/'loudness-corrected.wav'
     run(['-y','-i',out,'-af',f'volume={delta}dB',corrected])

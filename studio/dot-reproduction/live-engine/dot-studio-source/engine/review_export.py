@@ -62,12 +62,19 @@ def verify(master,mobile,words,script,model,report_dir,expected_frames):
     if not result["pass"]:raise ValueError("decoded ASR or alignment failed")
     return result
 
+def model_inputs(directory):
+    root=Path(directory)
+    for name in ("config.json","model.bin","tokenizer.json","vocabulary.txt"):
+        item=root/name
+        if not item.is_file() or not item.stat().st_size:
+            raise ValueError(f"offline ASR model missing or empty: {name}")
+    return sorted(x for x in root.iterdir() if x.is_file())
+
 def verify_existing(a):
     """Recheck the actual immutable pair after verifier updates; no re-encoding."""
     out=Path(a.out).resolve();out.mkdir(parents=True,exist_ok=True)
     master,mobile=map(Path,(a.master,a.mobile))
-    model_files=sorted(x for x in Path(a.model).iterdir() if x.is_file())
-    if not model_files:raise ValueError("offline ASR model files missing")
+    model_files=model_inputs(a.model)
     recipe={**fingerprint("verify"),"expected_frames":a.frames}
     result=stage(out,"verify",[master,mobile,mobile.with_suffix(".receipt.json"),
                  a.word_times,a.script,*model_files],
@@ -76,17 +83,20 @@ def verify_existing(a):
     return result
 
 def export(a):
+    # Fail before creating any output or spending time encoding if the final
+    # verifier's actual runtime is absent. Pin all recipe identities now;
+    # the caller must keep this runtime and source stable through the export.
+    model_files=model_inputs(a.model)
+    recipes={name:fingerprint(name) for name in ("raw","mux","mobile","verify")}
     out=Path(a.out).resolve();out.mkdir(parents=True,exist_ok=True)
     raw,voice,ass=map(Path,(a.raw,a.voice,a.ass));master=out/"master.mp4";mobile=out/"mobile.mp4";stages={}
     # Verify pre-mixed audio before any further encoding.
     if not audio_check(voice)["pass"]:raise ValueError("prepared dialogue/Foley fails audio")
     pre=out/"raw-visual.json"
-    stages["raw"]=stage(out,"raw",[raw],[pre],lambda:subprocess_json([sys.executable,str(ROOT/"qa/preview_gate.py"),str(raw),"--report",str(pre)]))
-    stages["mux"]=stage(out,"mux",[raw,voice,ass],[master],lambda:mux_clock(raw,voice,master,ass,ROOT/"assets/fonts"))
-    stages["mobile"]=stage(out,"mobile",[master],[mobile,mobile.with_suffix(".receipt.json")],lambda:{"pass":True,**build(master,mobile)})
-    model_files=sorted(x for x in Path(a.model).iterdir() if x.is_file())
-    if not model_files:raise ValueError("offline ASR model files missing")
-    stages["verify"]=stage(out,"verify",[master,mobile,mobile.with_suffix(".receipt.json"),a.word_times,a.script,*model_files],[out/"final-review.json",out/"decoded-asr.json"],lambda:verify(master,mobile,a.word_times,a.script,a.model,out,spec(raw)[1]))
+    stages["raw"]=stage(out,"raw",[raw],[pre],lambda:subprocess_json([sys.executable,str(ROOT/"qa/preview_gate.py"),str(raw),"--report",str(pre)]),recipe=recipes["raw"])
+    stages["mux"]=stage(out,"mux",[raw,voice,ass],[master],lambda:mux_clock(raw,voice,master,ass,ROOT/"assets/fonts"),recipe=recipes["mux"])
+    stages["mobile"]=stage(out,"mobile",[master],[mobile,mobile.with_suffix(".receipt.json")],lambda:{"pass":True,**build(master,mobile)},recipe=recipes["mobile"])
+    stages["verify"]=stage(out,"verify",[master,mobile,mobile.with_suffix(".receipt.json"),a.word_times,a.script,*model_files],[out/"final-review.json",out/"decoded-asr.json"],lambda:verify(master,mobile,a.word_times,a.script,a.model,out,spec(raw)[1]),recipe=recipes["verify"])
     safe_json(out/"pipeline.json",{"stages":stages,"publish":False})
     return stages
 if __name__=="__main__":

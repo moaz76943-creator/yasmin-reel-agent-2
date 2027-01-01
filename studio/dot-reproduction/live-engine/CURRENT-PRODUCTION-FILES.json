@@ -1,7 +1,7 @@
 {
   "dot-studio-source/engine/audio_builder.py": {
-    "sha256": "0977ad8e540c4206fd0fe25ba4d1ae5d72b5f0ec584af3bc6fd81216a0d72cc6",
-    "bytes": 6287
+    "sha256": "ab0301e4dc365512f63e52bd34568f17d394c8eaf3aa1aef44668badd49a7d4e",
+    "bytes": 6291
   },
   "dot-studio-source/engine/kokoro_native.py": {
     "sha256": "ac11af922e17160e173a7a888efde22810670a5b60b5a22a5a450dbb8b78105a",
@@ -12,8 +12,8 @@
     "bytes": 7547
   },
   "dot-studio-source/engine/review_export.py": {
-    "sha256": "2aa3595299451c2bc2519fa10c8b8ffb1f713797e28e90e6c5ffadc24b322a22",
-    "bytes": 6378
+    "sha256": "c65abf80b45df76daa6a7f706f08679f1232705d1d4945f95f1e0749c87e5bf9",
+    "bytes": 6911
   },
   "dot-studio-source/engine/realign.py": {
     "sha256": "dde879e27ad6e67e8861c15533700f53f2c93d41af44d1d5a548d58eb643454b",
@@ -162,5 +162,33 @@
   "skills/dot-photo-led-production/references/dot-reference-054.json": {
     "sha256": "ec7a3ce54c730cdc71f1e09b26d1617c8233e35d3e1961cfc4fc09ab23e74a67",
     "bytes": 974
+  },
+  "bootstrap/bootstrap.py": {
+    "sha256": "9fb3bc11c897c0bf69303bffc3a2d07c896c52b8952ee82e1f89a562bb61877b",
+    "bytes": 8637
+  },
+  "dot-studio-source/studio.py": {
+    "sha256": "eddbd833e9a6d71e84ec7094ea42015f5813ec940f6641b8e285057951977ef6",
+    "bytes": 11885
+  },
+  "START-HERE.md": {
+    "sha256": "1d22fe8fc1df239c633b75d237093f273f39c2efbfbd080f9002418c6aa724a5",
+    "bytes": 4629
+  },
+  "bootstrap/requirements-core.txt": {
+    "sha256": "d367722dd27176693f83dc4e6c27d41fefbc8ba07a95476cf74dbc1dca9c162f",
+    "bytes": 191
+  },
+  "dot-studio-source/tests/test_review_export.py": {
+    "sha256": "990af4cad3f4a55258b6c990a8d095b08dded1fd1e178023fe352567a081eeb7",
+    "bytes": 3970
+  },
+  "muse.py": {
+    "sha256": "df14011b233f90bf14fdf550efb793f507920bd5a3ff27c2075dab31221a9def",
+    "bytes": 3736
+  },
+  "dot-studio-source/tests/test_muse_runtime.py": {
+    "sha256": "ba5cb0747560c55e7072bd6b95326f439fb68b2bb45c771566ffb0aa7059fe32",
+    "bytes": 1581
   }
 }

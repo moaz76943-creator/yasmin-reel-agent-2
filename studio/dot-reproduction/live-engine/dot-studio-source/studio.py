@@ -92,7 +92,10 @@ def gm(*a):
     if not status['pass']:return subprocess.CompletedProcess(['givemotion',*a],78,'',json.dumps(status,ensure_ascii=False,indent=2))
     tool=ROOT/"tools/givemotion/package/src/cli.js"
     env={**os.environ,"GIVEMOTION_CACHE":os.environ.get("GIVEMOTION_CACHE",str(ROOT/".cache/givemotion"))}
-    return run(["node",tool,*a],env=env)
+    cache=pathlib.Path(os.environ.get("DOT_CACHE",pathlib.Path.home()/".dot-reels-runtime")).resolve()
+    env.setdefault("DOT_CHROMIUM_ARCHIVE",str(cache/"renderer-runtime-cache/sparticuz-chromium-141.0.0.tgz"))
+    env.setdefault("DOT_CHROMIUM_CACHE",str(cache/"browser-141"))
+    return run(["bash",ROOT/"tools/renderer-runtime/run.sh","node",tool,*a],env=env)
 def review(j,video):
     p=run(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate","-of","json",video]); tech=[]
     if p.returncode:return {"pass":False,"errors":["ffprobe failed"],"release":False}
@@ -104,7 +107,7 @@ def review(j,video):
     au=run(["ffmpeg","-hide_banner","-i",video,"-af","ebur128=peak=true","-vn","-f","null","-"])
     loud=re.findall(r"I:\s*(-?[\d.]+) LUFS",au.stderr);peak=re.findall(r"Peak:\s*(-?[\d.]+) dBFS",au.stderr)
     if not loud or not -14.5<=float(loud[-1])<=-13.5:tech.append("loudness outside -14 +/-0.5 or unknown")
-    if not peak or float(peak[-1])>-1.0:tech.append("true peak too high or unknown")
+    if not peak or float(peak[-1])>-1.5:tech.append("true peak too high or unknown")
     qa={}
     for n in ["scene_pulse","motion_guard","analyze_reel","deliver_guard"]:
         q=run([sys.executable,ROOT/"qa"/(n+".py"),video])

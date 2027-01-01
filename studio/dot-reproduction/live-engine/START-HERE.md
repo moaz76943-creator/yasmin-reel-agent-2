@@ -1,3 +1,18 @@
+# تشغيل ميوز ودوت من نقطة واحدة
+
+من مجلد live-engine على Linux x86_64 فقط. اختبر أولًا، واستخدم التثبيت الصريح عند نقص الملفات أو الحزم في بيئة مسموح لها بالتنزيل. استخدم مخزنًا منفصلًا عن محرك ميوز القديم. لا تخلط إصدارات ONNX بينهما.
+
+```bash
+export DOT_CACHE="$HOME/.dot-reels-runtime"
+python3 muse.py
+# عند الحاجة للتثبيت فقط
+python3 muse.py --install
+# بعد نجاح فحص البيئة، عرّف FIXTURES بمسار مجلد fixtures الخاص
+python3 muse.py --fixtures "${FIXTURES:?Set private fixture directory}" --probe
+```
+
+يوحّد الأمر الفحص في الفروع الأربعة. يفحص جرد GiveMotion وملفات التشغيل والحزم ويتحقق من تشغيل المتصفح المقفل. يشغّل الخيار الأخير مقارنتين من 60 إطارًا ويخزّن الإيصالات في مجلد جديد تحت DOT_CACHE. فشل أي مرحلة يوقف الاختبار. لا تنزيل تلقائي للمواد الخاصة ولا إذن بالنشر. لا تضع مواد الاختبار داخل Git. استخدم مجلد إخراج جديدًا بعد تغيير بيئة التصدير. يحافظ كل مستودع على طابوره الخاص.
+
 ## تحديث 22:35 — طريقة Dot الفعلية والمراجع الجديدة
 
 **قبل تشغيل موضوع جديد:** اقرأ [المهارة الإنتاجية](skills/dot-photo-led-production/SKILL.md) و[طريقة العمل الدقيقة](skills/dot-photo-led-production/references/RUNBOOK_AR.md)، واختبر [fixture_probe.py](skills/dot-photo-led-production/scripts/fixture_probe.py) على مرجعي 053 و054 من المستودع الخاص. لا تستخدم محرك main القديم ولا تغيّر المرجع المقفل. [ملف المصادقة على الإصدار](CURRENT-PRODUCTION-FILES.json). [المراجع الخاصة المعتمدة](https://github.com/moaz76943-creator/approved-reels-archive/tree/b333f5bdd36f2ef646288d5dae8d4dd92b19ddea/dot-reproduction-fixtures/2026-12-31). لا نشر مرجعي.
