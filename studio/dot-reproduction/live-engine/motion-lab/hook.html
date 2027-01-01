@@ -1,0 +1,103 @@
+<!doctype html><html lang="en" data-width="1080" data-height="1920" data-fps="30" data-duration="3">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion studies</title>
+<style>*{margin:0}body{display:grid;place-items:center;background:#08131f;height:100dvh}canvas{width:min(100vw,56.25dvh);height:auto}</style>
+<canvas width="1080" height="1920" aria-label="Three second silent motion study"></canvas>
+<script>
+const topic="C019",take="A";
+const ctx=document.querySelector('canvas').getContext('2d');
+const ink='#effaff',teal='#69edcf',blue='#74bcff',gold='#ffb569',muted='#aec6d9';
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+function box(x,y,w,h,c,r=12){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function line(points,c,w=3){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y);ctx.stroke()}
+function text(s,x,y,sz,c=ink,bold=700){ctx.font=bold+' '+sz+'px Arial';ctx.textAlign='center';ctx.fillStyle=c;ctx.fillText(s,x,y,890)}
+function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function title(a,b){text(a,540,268,83);text(b,540,367,83,teal)}
+function windowStudy(t,k){
+ const q=ease((t-.08)/1.04),gap=50+235*(k===1?1-q*.48:q);
+ title(...[['Two panes.','One gap.'],['What sits','between them?'],['Look inside','the window.']][k]);
+ const left=540-gap/2,right=540+gap/2;
+ for(let i=0;i<17;i++){
+  const z=(t*.39+i*.27)%1,y=635+i*31;
+  const x=125+(left-166)*z;
+  dot(x,y,5+5*z,'rgba(255,177,92,'+(.25+.72*Math.sin(z*Math.PI))+')');
+  dot(right+50+(856-right)*z, y,5, '#75bfff66')
+ }
+ for(let x of [left,right]){
+  let g=ctx.createLinearGradient(x-26,0,x+30,0);
+  g.addColorStop(0,'#bfeaff');g.addColorStop(.22,'#4287a6');g.addColorStop(1,'#15314c');
+  box(x-23,553,46,675,g,4);
+  line([[x-16,575],[x-16,1200]],'#c8faff',3)
+ }
+ for(let y of [548,1205])box(left-37,y,gap+74,36,'#7894a4',5);
+ for(let i=0;i<20;i++)dot(left+27+(gap-54)*(.5+.42*Math.sin(i*7+t)),612+((i*71+t*13)%565),4,teal)
+ text('WARM',228,515,32,gold);text('COOL',850,515,32,blue);
+ if(k===2){let x=left+(right-left)*(.5+.26*Math.sin(t*3));ctx.beginPath();ctx.arc(x,850,150,0,7);ctx.strokeStyle=teal;ctx.lineWidth=8;ctx.stroke()}
+ text('SEALED SPACE',540,1365,48);text('Section view  /  not to scale',540,1450,36,muted,400)
+}
+function priceStudy(t,k){
+ title(...[['Up 50%.','Down 50%.'],['Back to $100?','Check the base.'],['Two changes.','Different bases.']][k]);
+ const v=[100,150,75],colors=[blue,gold,teal],names=['START','+50%','−50%'];
+ const q=ease((t-.06)/.56),u=ease((t-.64)/.69);
+ if(k===1){
+  let a=150-75*ease((t-.08)/1.1);
+  text('$'+Math.round(a),540,856,214,teal);
+  text('50% off $150',540,970,62);
+  box(160,1070,760,55,'#25394e');box(160,1070,760*a/150,55,teal);
+  line([[667,1048],[667,1150]],gold,6); text('$100',667,1210,42,gold)
+ }else if(k===2){
+  for(let i=0;i<2;i++){let y=625+i*349; text(['50% of $100','50% of $150'][i],540,y,48,muted);
+   box(170,y+55,740,88,'#20364a');box(170,y+55,740*(i?1:2/3)*ease((t-.05-i*.22)/.94),88,colors[i]);text(['$50','$75'][i],540,y+119,55,'#08131f')}
+ }else{
+  line([[106,1210],[974,1210]],muted);
+  for(let i=0;i<3;i++){let x=262+278*i,h=[400,400+200*q,600-300*u][i];if(i===2&&t<.64)continue;
+    box(x-93,1204-h,186,h,colors[i],15);text('$'+Math.round(h/4),x,1170-h,58);text(names[i],x,1280,40,colors[i])}
+ }
+ if(t>1.34){ctx.globalAlpha=ease((t-1.34)/.48);text('FINAL PRICE   $75',540,1450,58,teal);ctx.globalAlpha=1}
+}
+function lightStudy(t,k){
+ title(...[['Same light.','Different finish.'],['Why does matte','look softer?'],['A beam hits','two textures.']][k]);
+ const q=ease((t-.05)/1.15);
+ for(let band=0;band<2;band++){
+  let y=830+band*535,rough=k===1?1-band:band;
+  text(rough?'ROUGH':'SMOOTH',247,y+72,38,rough?teal:blue);
+  let pts=[];for(let i=0;i<=70;i++)pts.push([130+i*11.7,y+(rough?9*Math.sin(i*2):0)]);
+  line(pts,muted,10);
+  for(let j=-3;j<=3;j++){
+    let x=520+j*18,y0=y+(rough?9*Math.sin((x-130)/11.7*2):0);
+    let slope=.64+(k===2?.19*Math.sin(3*t):0);
+    let a=Math.atan(slope)+(rough?j*.27*q:0),l=310;
+    let en=[x+Math.sin(a)*l,y0-Math.cos(a)*l];
+    line([[x-slope*260,y0-260],[x,y0]],'#ffbb8377',5);
+    line([[x,y0],en],rough?'#69edcfaa':'#74bcffbb',6);
+    let f=(t*1.1+j*.07+1)%1;dot(x+(en[0]-x)*f,y0+(en[1]-y0)*f,7,ink)
+  }
+ }
+ text('Illustrative reflection paths',540,1550,37,muted,400)
+}
+function parcel(t,k){
+ title(...[['Light parcel.','Big footprint.'],['Same contents.','Less space.'],['Weight alone?','Check the size.']][k]);
+ const q=ease((t-.08)/1.1),w= k===1?650-320*q:335+315*q,h= k===2?310+158*q:w*.69;
+ const x=525-w/2,y=1200-h,d=106;
+ for(let j=0;j<8;j++)line([[130,1215-j*61],[944,1215-j*61]],'#27465b',2);
+ function face(p,c){ctx.beginPath();p.forEach(([a,b])=>ctx.lineTo(a,b));ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+ face([[x,y],[x+d,y-84],[x+w+d,y-84],[x+w,y]],'#ffd4a0');
+ face([[x+w,y],[x+w+d,y-84],[x+w+d,1116],[x+w,1200]],'#a96036');
+ box(x,y,w,h,'#da9355',0);box(500,y,50,h,'#f3bc7a',0);
+ face([[500,y],[606,y-84],[656,y-84],[550,y]],'#ffe0b8');
+ box(x+27,y+h-116,106,75,'#ffedda',4);
+ for(let j=0;j<14;j++)box(x+36+j*6,y+h-103,2+j%3,40,'#142433',0);
+ line([[x,1255],[x+w,1255]],teal,5);
+ for(let a of [x,x+w])line([[a,1236],[a,1274]],teal,5);
+ text('PACKAGE SIZE',525,1340,42,teal);text('Compare actual shipping quotes',540,1460,43);
+}
+function frame(t){
+ ctx.setTransform(1,0,0,1,0,0);
+ let g=ctx.createRadialGradient(550,835,25,550,835,1110);g.addColorStop(0,'#1b3851');g.addColorStop(1,'#060f1b');
+ ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+ ctx.save();let z=1+.046*ease(t/3);ctx.translate(540,900);ctx.scale(z,z);ctx.translate(-540,-900);
+ ({C019:windowStudy,C002:priceStudy,C039:lightStudy,C056:parcel})[topic](t,'ABC'.indexOf(take));ctx.restore()
+}
+if(typeof gm!=='undefined')gm.onFrame(frame);
+else{let start=performance.now();function step(t){frame((t-start)/1000%3);requestAnimationFrame(step)}requestAnimationFrame(step)}
+</script></html>

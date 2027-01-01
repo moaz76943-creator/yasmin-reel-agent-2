@@ -1,0 +1,37 @@
+{
+  "actual_hook_sample_sha256": [
+    "",
+    "",
+    ""
+  ],
+  "selected_hook_sha256": "",
+  "observed": {
+    "first_action_s": null,
+    "result_visible_s": null,
+    "motion_is_causal": false,
+    "evidence": ""
+  },
+  "benefit_phrase": "",
+  "editorial": {
+    "recognizable_subject": {
+      "score": null,
+      "evidence": ""
+    },
+    "unexpected_event": {
+      "score": null,
+      "evidence": ""
+    },
+    "useful_promise": {
+      "score": null,
+      "evidence": ""
+    },
+    "causal_visual": {
+      "score": null,
+      "evidence": ""
+    },
+    "clarity_and_pacing": {
+      "score": null,
+      "evidence": ""
+    }
+  }
+}

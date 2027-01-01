@@ -1,0 +1,131 @@
+{
+  "repository": "yasmin-reel-agent-2",
+  "topic": "C039",
+  "template": "reflection",
+  "script_sha256": "bbb73234d2911857ca92005a958a7c943a374d2a3f68828e172e1e9bdab9a0fb",
+  "duration_s": 26,
+  "controls": {
+    "same_source": true,
+    "same_material": true,
+    "rough_spread_gt_smooth": true
+  },
+  "hooks": [
+    "حزمتان تحت نفس الإضاءة",
+    "تقديم السطح المطفي أولًا",
+    "تغيير زاوية الضوء معًا"
+  ],
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "تقسيم أفقي",
+      "source_id": "انعكاسان",
+      "observable_event": "تتشتت الحزمة السفلية بينما تبقى العليا مركزة",
+      "visual_state": "فرق ظاهر قبل 1.5 ثانية",
+      "event_type": "comparison",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — فرق ظاهر قبل 1.5 ثانية",
+      "transition": "مطابقة نقطة السقوط"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.6,
+      "composition_id": "منظر واسع",
+      "source_id": "المصدر",
+      "observable_event": "تنزلق الإضاءة نحو عينتين",
+      "visual_state": "المصدر والمسافة متقاربان",
+      "event_type": "material_detail",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — المصدر والمسافة متقاربان",
+      "transition": "اقتفاء مسار الضوء"
+    },
+    {
+      "start_s": 4.6,
+      "end_s": 7.2,
+      "composition_id": "ماكرو صقيل",
+      "source_id": "السطح الأملس",
+      "observable_event": "يتحرك شريط الانعكاس مع زاوية الإضاءة",
+      "visual_state": "بقعة مركزة تتحرك",
+      "event_type": "physical_change",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — بقعة مركزة تتحرك",
+      "transition": "تكبير سطح العينة"
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 9.8,
+      "composition_id": "مقطع أملس",
+      "source_id": "الاتجاه",
+      "observable_event": "تظهر مسارات متقاربة في الاتجاه",
+      "visual_state": "لا ادعاء بانعكاس مثالي",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — لا ادعاء بانعكاس مثالي",
+      "transition": "مسح بحافة العينة"
+    },
+    {
+      "start_s": 9.8,
+      "end_s": 12.4,
+      "composition_id": "مقطع مجهري رمزي",
+      "source_id": "الخشونة",
+      "observable_event": "يظهر نسيج متفاوت الميول",
+      "visual_state": "وصف المقياس التوضيحي",
+      "event_type": "material_detail",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — وصف المقياس التوضيحي",
+      "transition": "احتفاظ بالمصدر"
+    },
+    {
+      "start_s": 12.4,
+      "end_s": 15,
+      "composition_id": "نموذج شعاعي",
+      "source_id": "التشتت",
+      "observable_event": "تنتشر المسارات من نقاط متجاورة",
+      "visual_state": "اتجاهات متعددة مقارنة بالأملس",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — اتجاهات متعددة مقارنة بالأملس",
+      "transition": "دمج المشهدين"
+    },
+    {
+      "start_s": 15,
+      "end_s": 17.6,
+      "composition_id": "عينة مطفية",
+      "source_id": "المظهر",
+      "observable_event": "يتسع اللمعان عند تحرك المصباح",
+      "visual_state": "التعريض ثابت للمقارنة",
+      "event_type": "result",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — التعريض ثابت للمقارنة",
+      "transition": "شطر الصورة"
+    },
+    {
+      "start_s": 17.6,
+      "end_s": 20.2,
+      "composition_id": "عينتان متماثلتان",
+      "source_id": "الضوابط",
+      "observable_event": "يتغير ميل الإضاءة للاثنتين معًا",
+      "visual_state": "الخامة واللون الأساسي ثابتان",
+      "event_type": "comparison",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — الخامة واللون الأساسي ثابتان",
+      "transition": "تراجع تدريجي"
+    },
+    {
+      "start_s": 20.2,
+      "end_s": 23,
+      "composition_id": "بطاقة مادة",
+      "source_id": "العوامل الأخرى",
+      "observable_event": "يظهر عامل اللون ثم الإضاءة كل على حدة",
+      "visual_state": "لا تنسب الفروق للخشونة وحدها",
+      "event_type": "physical_change",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — لا تنسب الفروق للخشونة وحدها",
+      "transition": "استعادة اللون"
+    },
+    {
+      "start_s": 23,
+      "end_s": 26,
+      "composition_id": "سطح واحد بنصفين",
+      "source_id": "الخلاصة",
+      "observable_event": "تعبر البقعة من المصقول للمطفي",
+      "visual_state": "نفس المادة وتشطيبان",
+      "event_type": "result",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — نفس المادة وتشطيبان",
+      "transition": "تثبيت لحظة الاختلاف"
+    }
+  ],
+  "status": "DRAFT",
+  "publish": false
+}
