@@ -40,6 +40,16 @@ def main():
                DOT_WHISPER_MODEL=str(cache/"models/whisper-tiny-en"))
     def call(*cmd, **kwargs):
         return subprocess.run(cmd, check=True, env=env, **kwargs)
+    # Only the pinned source tree is read here. No cache dependency imports.
+    manifest = json.loads((ROOT/"CURRENT-PRODUCTION-FILES.json").read_text())
+    for name, expected in manifest.items():
+        path = ROOT/name
+        if not path.resolve().is_relative_to(ROOT) or path.is_symlink():
+            raise ValueError(f"invalid source path: {name}")
+        payload = path.read_bytes()
+        if len(payload) != expected["bytes"] or hashlib.sha256(payload).hexdigest() != expected["sha256"]:
+            raise ValueError(f"source changed: {name}")
+    print(f"Verified {len(manifest)} production files", flush=True)
     call(sys.executable, ENGINE/"studio.py", "doctor", "--inventory-only")
     paths = fixtures(args.fixtures.resolve()) if args.fixtures else {}
     if paths:
@@ -58,12 +68,24 @@ def main():
     if args.probe:
         jobs = Path(tempfile.mkdtemp(dir=cache, prefix="reference-"))
         print("Receipts:", jobs, flush=True)
+        results = {}
         for key, path in paths.items():
             call(sys.executable, PROBE, "--engine", ENGINE, "--bundle", path,
                  "--fixture", "DOT-"+key, "--job", jobs/key)
             receipt = json.loads((jobs/key/"receipt.json").read_text())
             if receipt["result"] != "MATCHED_EXACT_REFERENCE" or receipt["native_frames"] != 60:
                 raise ValueError(f"HOLD {key}")
+            video = jobs/key/"probe.mp4"
+            with video.open("rb") as stream:
+                measured = hashlib.file_digest(stream,"sha256").hexdigest()
+            if measured != receipt["probe_sha256"] or measured != receipt["expected_dot_probe_sha256"]:
+                raise ValueError(f"probe bytes changed: {key}")
+            results[key] = measured
+        revision = subprocess.run(["git","-C",str(ROOT),"rev-parse","HEAD"],capture_output=True,text=True)
+        summary = dict(commit=revision.stdout.strip() or None, runtime=report["versions"],
+                       hashes=results, publish=False,scope="two silent visual references only")
+        (jobs/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+        print(json.dumps(summary))
 
 if __name__ == "__main__":
     try:

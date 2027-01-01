@@ -68,5 +68,5 @@ class CycleTests(unittest.TestCase):
         s="example script";d=hashlib.sha256(s.encode()).hexdigest()
         reg={"assignments":[{"id":"C101","repo":"dot","script_sha256":d}],"hold":[]};q={"repository":"dot","scripts":[{"id":"C101","voice_script_en":s}]}
         self.assertEqual(queue_preflight(reg,q,"dot")["assigned"],1);q["scripts"][0]["voice_script_en"]="bad"
-        with self.assertRaises(AssertionError):queue_preflight(reg,q,"dot")
+        with self.assertRaises(ValueError):queue_preflight(reg,q,"dot")
 if __name__=="__main__":unittest.main()

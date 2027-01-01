@@ -8,8 +8,8 @@
     "bytes": 2339
   },
   "dot-studio-source/engine/caption_ass.py": {
-    "sha256": "69a87a6e7af1f4285604cda7b8f5a3f9bfa719fbd4b923b08c99a8c6acca21d2",
-    "bytes": 7547
+    "sha256": "95d238a73be595174104c0f427458693b76092d8ede4315910b26d02d5d4708c",
+    "bytes": 9398
   },
   "dot-studio-source/engine/review_export.py": {
     "sha256": "c65abf80b45df76daa6a7f706f08679f1232705d1d4945f95f1e0749c87e5bf9",
@@ -116,8 +116,8 @@
     "bytes": 5143
   },
   "automation/reel_cycle.py": {
-    "sha256": "8cfbad5fe315c8214542d6a3badee4d3ea03fdfa8887f02e4ac6a04cda4af417",
-    "bytes": 8987
+    "sha256": "2a929e1ee564093c11fcb0d6bd7d4c49a72a4aa17fbd243e8ac7bf3c473b442e",
+    "bytes": 9714
   },
   "automation/strict_motion_gate.py": {
     "sha256": "c210fc1ff5ad1ad08792250dffd2c1919c97e2539505e563383b3378dd7894d9",
@@ -140,8 +140,8 @@
     "bytes": 911
   },
   "automation/test_reel_cycle.py": {
-    "sha256": "d1e96a4609ef7ccb11a2da1d317523c4f1f9eb583e7ea14c0fc4f3db01764876",
-    "bytes": 4192
+    "sha256": "4741912d0ea37b5eb1994961b6b7eded715baec17536442b586a935df330a689",
+    "bytes": 4733
   },
   "skills/dot-photo-led-production/SKILL.md": {
     "sha256": "cfdadffa2b357a68e80fb688108cc24e558124098c5b0153e562c36d7a90ad95",
@@ -172,8 +172,8 @@
     "bytes": 11885
   },
   "START-HERE.md": {
-    "sha256": "1d22fe8fc1df239c633b75d237093f273f39c2efbfbd080f9002418c6aa724a5",
-    "bytes": 4629
+    "sha256": "5c8e72539ee3ac33c5168cb279c88afdd60d0cd46eb279f3d3840c271f89b0b9",
+    "bytes": 4734
   },
   "bootstrap/requirements-core.txt": {
     "sha256": "d367722dd27176693f83dc4e6c27d41fefbc8ba07a95476cf74dbc1dca9c162f",
@@ -184,11 +184,23 @@
     "bytes": 3970
   },
   "muse.py": {
-    "sha256": "df14011b233f90bf14fdf550efb793f507920bd5a3ff27c2075dab31221a9def",
-    "bytes": 3736
+    "sha256": "e636ffca60785976aa54860ee3caf045edf2c3ba53b1b85a6a4253d6d5a78505",
+    "bytes": 5153
   },
   "dot-studio-source/tests/test_muse_runtime.py": {
     "sha256": "ba5cb0747560c55e7072bd6b95326f439fb68b2bb45c771566ffb0aa7059fe32",
     "bytes": 1581
+  },
+  "dot-studio-source/tests/test_align_mix.py": {
+    "sha256": "326edaabe53519ae764d05c6764887844a83833bee89f1b43ff84099f836dad4",
+    "bytes": 1084
+  },
+  "dot-studio-source/engine/align_mix.py": {
+    "sha256": "46a95c0d83edbb70416f822febd1402f01c50bea7bc9f82029c8d609896e04b7",
+    "bytes": 2673
+  },
+  "muse-env.sh": {
+    "sha256": "a2d8cb1a7901cddf1669f11de76587542efbd02fa817ad3256a8401cf2098bbd",
+    "bytes": 675
   }
 }

@@ -56,13 +56,13 @@ def validate_job(root: Path,m: dict) -> dict[str,Path]:
 def queue_preflight(registry,queue,repo):
     rows=registry.get("assignments",[]);scripts=queue.get("scripts",[])
     ids=[r["id"] for r in rows];hashes=[r["script_sha256"] for r in rows]
-    assert len(ids)==len(set(ids)) and len(hashes)==len(set(hashes)),"central registry duplicates"
-    assert queue["repository"]==repo,"wrong queue repository"
+    if not (len(ids)==len(set(ids)) and len(hashes)==len(set(hashes))):raise ValueError("central registry duplicates")
+    if not (queue["repository"]==repo):raise ValueError("wrong queue repository")
     expected={r["id"]:r for r in rows if r["repo"]==repo}
-    assert {s["id"] for s in scripts}==set(expected) and len(scripts)==len(expected),"queue incomplete or duplicate"
-    assert not (set(expected)&{r["id"] for r in registry.get("hold",[])}),"held topic assigned"
+    if not ({s["id"] for s in scripts}==set(expected) and len(scripts)==len(expected)):raise ValueError("queue incomplete or duplicate")
+    if not (not (set(expected)&{r["id"] for r in registry.get("hold",[])})):raise ValueError("held topic assigned")
     for s in scripts:
-        assert hashlib.sha256(s["voice_script_en"].encode()).hexdigest()==expected[s["id"]]["script_sha256"],"script revision changed"
+        if not (hashlib.sha256(s["voice_script_en"].encode()).hexdigest()==expected[s["id"]]["script_sha256"]):raise ValueError("script revision changed")
     return {"pass":True,"repo":repo,"assigned":len(scripts),"state":"PLANNING_ONLY","rendered":0,
             "scope":"ownership and draft integrity; not fact, creative or publication approval"}
 
